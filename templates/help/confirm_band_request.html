@@ -1,10 +1,8 @@
-{% extends 'base/logged_out.html' %}
+{% extends 'base/go3base.html' %}
 {% load i18n %}
 
 {% block title %}{% trans "Request Received!" %}{% endblock title %}
 
-{% block pageheader %}{% trans "Request Received!" %}{% endblock pageheader %}
-
-{% block pagecontent %}
+{% block content %}
 <p>{% trans "OK, we'll get back to you shortly." %}</p>
-{% endblock pagecontent %}
+{% endblock content %}

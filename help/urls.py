@@ -26,5 +26,5 @@ urlpatterns = [
     path('calfeed/<int:pk>', views.CalfeedView.as_view(), name='help-calfeed'),
 
     path('whatis', views.whatis, name='help-whatis'),
-    path('band_request', views.BandRequestView.as_view(), name='help-band-request'),
+    path('band_request', views.BandRequestView.as_view(), name='new-band-request'),
 ]

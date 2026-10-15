@@ -49,4 +49,6 @@ urlpatterns = [
 
     path('calfeed/<uuid:pk>', helpers.band_calfeed, name='band-calfeed'),
     path('<uuid:pk>/rss', BandFeed(), name='band-rss'),
+
+    path('approve', views.ApprovalView.as_view(), name='approve-bands'),
 ]

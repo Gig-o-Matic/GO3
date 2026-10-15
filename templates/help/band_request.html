@@ -1,30 +1,39 @@
-{% extends 'base/logged_out.html' %}
+{% extends 'base/go3base.html' %}
 {% load i18n %}
 {% load widget_tweaks %}
 
 {% block title %}{% trans "New Band!" %}{% endblock title %}
 
-{% block pageheader %}{% trans "Sign up Your Band!" %}{% endblock pageheader %}
-
-{% block pagecontent %}
+{% block content %}
 <p>{% trans "Getting your band on the Gig-O-Matic is easy-peasy.  Fill out the from below and the Gig-O-Matic Overlords will get right back to you." %}</p>
 <form class="form form-horizontal" role="form" id="bandform" action="" method="POST">
     {% csrf_token %}
-    <div class="form-group">
-        {{ form.email.errors }}
-        {{ form.email.label_tag }}
-        {% render_field form.email class="form-control" %}
-    </div>
     <div class="form-group">
         {{ form.name.errors }}
         {{ form.name.label_tag }}
         {% render_field form.name class="form-control" %}
     </div>
     <div class="form-group">
-        {{ form.message.errors }}
-        {{ form.message.label_tag }}
-        {% render_field form.message class="form-control" %}
+        {{ form.hometown.errors }}
+        {{ form.hometown.label_tag }}
+        {% render_field form.hometown class="form-control" %}
     </div>
+    <div class="form-group">
+        {{ form.description.errors }}
+        {{ form.description.label_tag }}
+        {% render_field form.description class="form-control" %}
+    </div>
+    <div class="form-group">
+        {{ form.timezone.errors }}
+        {{ form.timezone.label_tag }}
+        {% render_field form.timezone class+="form-control" %}
+    </div>
+    <div class="form-group">
+        {{ form.default_language.errors }}
+        {{ form.default_language.label_tag }}
+        {% render_field form.default_language class+="form-control" %}
+    </div>
+
     <div class="row">
         <div class="col-lg-8 col-12 form-group ml-auto text-right">
             <a class="btn btn-secondary" href="/">{% trans "Cancel" %}</a>
@@ -43,7 +52,7 @@
         </div>
     </div>
 </form>
-{% endblock pagecontent %}
+{% endblock content %}
 
 {% block localscripts %}
 <script src="/static/js/randomback.js"></script>

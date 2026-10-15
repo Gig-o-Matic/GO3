@@ -1,7 +1,15 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
+from band.models import ProtoBand
 
-class BandRequestForm(forms.Form):
-    email = forms.EmailField(label=_("Your email"))
-    name = forms.CharField(label=_("Your name"))
-    message = forms.CharField(label=_("Tell us a little about the band"), widget=forms.Textarea)
+class BandRequestForm(forms.ModelForm):
+
+    class Meta:
+        model = ProtoBand
+        fields = ['name', 'hometown', 'description', 'timezone',]
+
+        labels = {
+            'name': _('Band Name'),
+            'hometown': _("Hometown"),
+            'description': _("Band Description"),
+        }

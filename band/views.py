@@ -13,7 +13,7 @@ from django.db.models.functions import Lower
 from django.shortcuts import redirect
 from django.utils.formats import date_format, time_format
 from pytz import timezone as pytz_timezone
-from .models import Band, Assoc, Section
+from .models import Band, Assoc, Section, ProtoBand
 from .forms import BandForm
 from .util import AssocStatusChoices, _get_active_bands
 from member.models import Invite
@@ -382,3 +382,14 @@ def member_emails(request, pk):
 
     emails = ', '.join(a.member.email for a in band.confirmed_assocs)
     return render(request, 'band/member_emails.html', context={'band': band, 'emails': emails})
+
+class ApprovalView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
+    template_name = 'band/band_protos.html'
+
+    def test_func(self):
+        return self.request.user and self.request.user.is_superuser
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['bands'] = ProtoBand.objects.all()
+        return context

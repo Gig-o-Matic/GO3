@@ -268,3 +268,14 @@ class Assoc(models.Model):
 
     def __str__(self):
         return "{0} in {1} ({2})".format(self.member, self.band, self.status)
+
+class ProtoBand(models.Model):
+    name = models.CharField(max_length=200)
+    hometown = models.CharField(max_length=200, null=True, blank=True)
+    description = models.TextField(null=True, blank=True)
+    default_language = models.CharField(choices=LANGUAGES, max_length=200, default='en-US')
+    timezone = models.CharField(max_length=200, default='UTC', 
+                                choices=[(x, x) for x in pytz.common_timezones])
+    requester = models.ForeignKey("member.Member", verbose_name="member",
+                                  related_name="requested_bands", on_delete=models.CASCADE)
+
