@@ -17,6 +17,13 @@
                         id="show-locations"
                         hx-get="{{ request.path }}{% if show_locations %}?show_locations=False{% else %}?show_locations=True{% endif %}" hx-target="#the-list" hx-trigger="click"
                     >
+                    <input 
+                        class="btn btn-sm btn-primary"
+                        type="button"
+                        value="{% if hide_declined %}{% trans 'Show Canceled or Declined' %} ({{hidden_gig_count}}){% else %}{% trans 'Hide Canceled or Declined' %}{% endif %}"
+                        id="hide-declined"
+                        hx-get="{{ request.path }}{% if hide_declined %}?hide_declined=False{% else %}?hide_declined=True{% endif %}" hx-target="#the-list" hx-trigger="click"
+                    >
                 </div>
             </div>
         </div>
@@ -26,7 +33,7 @@
                     {% if not forloop.first %}<h3 class="agenda-separator my-3">{{ year }}</h3>{% endif %}
                     {% for plan in plans %}
                         <div class="row" style="padding-top: 5px; padding-bottom: 5px; {% cycle '' 'background:#f5f5f5' %}">
-                            <div class="col-12">
+                            <div class="col-12" aria-label="band: {{plan.assoc.band.shortname_or_name}}, gig: {{plan.gig.title}}, {{plan.gig.date}}">
                                 {% include "agenda/agenda_plan_edit.html" with plan=plan show_locations=show_locations %}
                             </div>
                         </div>

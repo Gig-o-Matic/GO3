@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-30 12:37+0000\n"
+"POT-Creation-Date: 2026-10-31 15:17+0000\n"
 "PO-Revision-Date: 2014-02-01 18:13-0500\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: it <LL@li.org>\n"
@@ -14,19 +14,19 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
 "Generated-By: Babel 2.6.0\n"
 
-#: agenda/helpers.py:53 agenda/helpers.py:59 templates/band/band_public.html:92
+#: agenda/helpers.py:55 agenda/helpers.py:61 templates/band/band_public.html:92
 msgid "Upcoming Gigs"
 msgstr "Suonate in programma"
 
-#: agenda/helpers.py:56
+#: agenda/helpers.py:58
 msgid "Future Gigs: Weigh In!"
 msgstr "Suonate in programma: Ci stai?!?"
 
-#: agenda/views.py:95
+#: agenda/views.py:93
 msgid "All Upcoming Gigs"
 msgstr "Suonate in programma"
 
-#: agenda/views.py:97
+#: agenda/views.py:95
 #, fuzzy
 #| msgid "Needs Reponse"
 msgid "Needs Response"
@@ -69,7 +69,7 @@ msgstr "Immagine in miniatura"
 msgid "Band Images"
 msgstr "Immagini della band"
 
-#: band/forms.py:57 member/models.py:249
+#: band/forms.py:57 member/models.py:246
 #: templates/member/member_detail.html:208
 #: templates/member/member_detail.html:210 templates/registration/login.html:50
 msgid "Language"
@@ -88,302 +88,316 @@ msgid "Anyone Can Manage Gigs"
 msgstr "Chiunque può gestire i concerti"
 
 #: band/forms.py:61
+msgid "Gig Discussions Enabled"
+msgstr ""
+
+#: band/forms.py:62
 msgid "Show Gigs On Public Page"
 msgstr "Mostra i concerti sulla pagina pubblica"
 
-#: band/forms.py:62
+#: band/forms.py:63
 msgid "Send Gig Updates By Default"
 msgstr "Invia sempre gli aggiornamenti sui concerti"
 
-#: band/forms.py:63
+#: band/forms.py:64
 msgid "Invite Occasional Members By Default"
 msgstr "Invita sempre i membri occasionali"
 
-#: band/forms.py:64
+#: band/forms.py:65
 msgid "Use Yes/Maybe/No Responses"
 msgstr "Usa le risposte Sì/Forse/No"
 
-#: band/forms.py:65
+#: band/forms.py:66
 msgid "Use Additional Feedback Options"
 msgstr "Usa opzioni di feedback aggiuntive"
 
-#: band/models.py:178 templates/band/band_section_members.html:7
+#: band/models.py:183 templates/band/band_section_members.html:7
 #: templates/gig/gig_detail_archived.html:187
 #, fuzzy
 msgid "No Section"
 msgstr "Nessuna sezione"
 
-#: band/views.py:241
+#: band/views.py:250
 msgid "not ever!"
 msgstr "non mai"
 
-#: gig/forms.py:50 gig/forms.py:58 gig/forms.py:243
+#: gig/forms.py:51 gig/forms.py:59 gig/forms.py:263
 msgid "Notify Everyone"
 msgstr "Avvisa tutti"
 
-#: gig/forms.py:51 gig/forms.py:60 gig/forms.py:245
+#: gig/forms.py:52 gig/forms.py:61 gig/forms.py:265
 msgid "No Notification"
 msgstr "Nessuna sezione"
 
-#: gig/forms.py:54
+#: gig/forms.py:55
 msgid "Email members about this new gig"
 msgstr "segnala suonata ai membri via e-mail"
 
-#: gig/forms.py:59
+#: gig/forms.py:60
 msgid "Notify If Attending"
 msgstr "Avvisare i partecipanti"
 
-#: gig/forms.py:62
+#: gig/forms.py:63
 msgid "Email members about change"
 msgstr "Segnala i cambiamenti ai membri via e-mail"
 
-#: gig/forms.py:112
+#: gig/forms.py:113
+#, python-format
+msgid ""
+"This time doesn't exist in %(zone)s on %(date)s because the clocks change."
+msgstr ""
+
+#: gig/forms.py:120
 msgid "Date is not valid"
 msgstr ""
 
-#: gig/forms.py:169
+#: gig/forms.py:181
 msgid "Gig call time must be in the future"
 msgstr "Deve essere una data futura!"
 
-#: gig/forms.py:172
+#: gig/forms.py:184
 msgid "Set time must not be earlier than the call time"
 msgstr ""
 
-#: gig/forms.py:175
+#: gig/forms.py:187
 msgid "Gig end must not be earlier than the call time"
 msgstr ""
 
-#: gig/forms.py:177
+#: gig/forms.py:189
 msgid "Gig end must not be earlier than the set time"
 msgstr ""
 
-#: gig/forms.py:197
+#: gig/forms.py:217
 msgid "RSVP deadline must be in the future"
 msgstr "La data limite per la conferma di partecipazione deve essere futura"
 
-#: gig/forms.py:201
+#: gig/forms.py:221
 msgid "RSVP deadline should be before the gig date"
 msgstr ""
 
-#: gig/forms.py:203
+#: gig/forms.py:223
 msgid "RSVP By date is not valid"
 msgstr ""
 
-#: gig/forms.py:219
+#: gig/forms.py:239
 msgid "Full- or multi-day event"
 msgstr ""
 
-#: gig/forms.py:220 gig/forms.py:277
-#: templates/band/band_member_attendance.html:48
+#: gig/forms.py:240 gig/forms.py:297
+#: templates/band/band_member_attendance.html:54
 msgid "Date"
 msgstr "Data"
 
-#: gig/forms.py:221 templates/gig/gig_detail.html:99
+#: gig/forms.py:241 templates/gig/gig_detail.html:99
 #: templates/gig/gig_detail_archived.html:75
 msgid "Call Time"
 msgstr "Appuntamento"
 
-#: gig/forms.py:222 templates/gig/gig_detail.html:102
+#: gig/forms.py:242 templates/gig/gig_detail.html:102
 #: templates/gig/gig_detail_archived.html:80
 msgid "Set Time"
 msgstr "Inizio suonata"
 
-#: gig/forms.py:223 templates/gig/gig_detail.html:105
+#: gig/forms.py:243 templates/gig/gig_detail.html:105
 #: templates/gig/gig_detail_archived.html:83
 msgid "End Time"
 msgstr "Fine suonata"
 
-#: gig/forms.py:224 gig/forms.py:278
+#: gig/forms.py:244 gig/forms.py:298
 msgid "End Date"
 msgstr "Data fine"
 
-#: gig/forms.py:225
+#: gig/forms.py:245
 msgid "Date Notes"
 msgstr "Note"
 
-#: gig/forms.py:226 templates/gig/gig_detail.html:133
+#: gig/forms.py:246 templates/gig/gig_detail.html:133
 #: templates/gig/gig_print_planlist.html:16
 msgid "RSVP By"
 msgstr "Conferma tramite"
 
-#: gig/forms.py:229
+#: gig/forms.py:249
 msgid "Hide from public gig feed"
 msgstr "Non mostrare sulla pagina pubblica"
 
-#: gig/forms.py:231
+#: gig/forms.py:251
 msgid "Add A Series Of Copies"
 msgstr "Aggiungi Una Serie Di Copie"
 
-#: gig/forms.py:232
+#: gig/forms.py:252
 msgid "Total Number Of Gigs"
 msgstr "Numero Totale Di Suonate"
 
-#: gig/forms.py:233
+#: gig/forms.py:253
 msgid "Repeat Every"
 msgstr "Ripeti Ogni"
 
-#: gig/forms.py:235
+#: gig/forms.py:255
 msgid "day"
 msgstr "Giorno"
 
-#: gig/forms.py:236
+#: gig/forms.py:256
 msgid "week"
 msgstr "Settimana"
 
-#: gig/forms.py:237
+#: gig/forms.py:257
 msgid "month (on same day of the month)"
 msgstr "Mese (stesso giorno della settimana)"
 
-#: gig/forms.py:244
+#: gig/forms.py:264
 msgid "Notify If Already Answered"
 msgstr ""
 
-#: gig/forms.py:259
+#: gig/forms.py:279
 msgid "required"
 msgstr "obbligatorio"
 
-#: gig/forms.py:260
+#: gig/forms.py:280
 msgid "Cloudcuckooland"
 msgstr ""
 
-#: gig/forms.py:261
+#: gig/forms.py:281
 msgid "Pants Optional"
 msgstr "Mutande opzionali"
 
-#: gig/forms.py:262
+#: gig/forms.py:282
 msgid "As If"
 msgstr "Sì, magari"
 
-#: gig/forms.py:263
+#: gig/forms.py:283
 msgid "Hit the streets!"
 msgstr ""
 
-#: gig/forms.py:264
+#: gig/forms.py:284
 msgid "who? what? where? when? why?"
 msgstr "chi? cosa? dove? quando? perché?"
 
-#: gig/forms.py:265
+#: gig/forms.py:285
 msgid "setlist here"
 msgstr "i pezzi in scaletta"
 
-#: gig/forms.py:266
+#: gig/forms.py:286
 msgid "Description for public feed & RSS"
 msgstr "Descrizione per calendario pubblico e RSS"
 
-#: gig/forms.py:271
+#: gig/forms.py:291
 msgid "Gig Title"
 msgstr "Titolo evento"
 
-#: gig/forms.py:272 gig/helpers.py:122 templates/gig/gig_detail.html:79
+#: gig/forms.py:292 gig/helpers.py:154 templates/gig/gig_detail.html:79
 #: templates/gig/gig_detail_archived.html:55
 msgid "Contact"
 msgstr "Inserita da"
 
-#: gig/forms.py:273 gig/helpers.py:120
-#: templates/band/band_member_attendance.html:50
+#: gig/forms.py:293 gig/helpers.py:152
+#: templates/band/band_member_attendance.html:56
 msgid "Status"
 msgstr "Stato"
 
-#: gig/forms.py:275
+#: gig/forms.py:295
 msgid "Full- or Multi-day"
 msgstr ""
 
-#: gig/forms.py:280
+#: gig/forms.py:300
 msgid "Street Address or Map URL"
 msgstr "Indirizzo"
 
-#: gig/forms.py:281 templates/gig/gig_detail.html:148
+#: gig/forms.py:301 templates/gig/gig_detail.html:148
 #: templates/gig/gig_detail_archived.html:105
 msgid "What to Wear"
 msgstr "Costumi?"
 
-#: gig/forms.py:282 templates/gig/gig_detail.html:155
+#: gig/forms.py:302 templates/gig/gig_detail.html:155
 #: templates/gig/gig_detail_archived.html:112
 msgid "Pay Deal"
 msgstr "Quanto ci danno?"
 
-#: gig/forms.py:284 templates/gig/gig_detail.html:162
+#: gig/forms.py:304 templates/gig/gig_detail.html:162
 #: templates/gig/gig_detail_archived.html:119
 msgid "Leader"
 msgstr "Responsabile"
 
-#: gig/forms.py:285 gig/helpers.py:143 templates/gig/gig_detail.html:169
+#: gig/forms.py:305 gig/helpers.py:175 templates/gig/gig_detail.html:169
 #: templates/gig/gig_detail_archived.html:126
 msgid "Post-gig Plans"
 msgstr "Progetti per dopo la suonata"
 
-#: gig/forms.py:286 gig/helpers.py:146
+#: gig/forms.py:306 gig/helpers.py:178
 msgid "Details"
 msgstr ""
 
-#: gig/forms.py:287 templates/gig/gig_detail.html:201
+#: gig/forms.py:307 templates/gig/gig_detail.html:201
 #: templates/gig/gig_detail_archived.html:158
 msgid "Setlist"
 msgstr "Scaletta"
 
-#: gig/forms.py:288
+#: gig/forms.py:308
 msgid "Public Description"
 msgstr "Descrizione pubblica"
 
-#: gig/forms.py:290
+#: gig/forms.py:310
 msgid "Hide from calendar"
 msgstr "nascondi dal calendario"
 
-#: gig/forms.py:291
+#: gig/forms.py:311
 msgid "Include occasional members"
 msgstr "Includere membri saltuari"
 
-#: gig/forms.py:292
+#: gig/forms.py:312
 msgid "Email members about this"
 msgstr "segnala suonata ai membri via e-mail"
 
-#: gig/helpers.py:103
+#: gig/helpers.py:135
 msgid "not set"
 msgstr ""
 
-#: gig/helpers.py:137
+#: gig/helpers.py:169
 msgid "Date/Time"
 msgstr "Data"
 
-#: gig/helpers.py:137 gig/helpers.py:140 gig/helpers.py:143 gig/helpers.py:146
-#: gig/helpers.py:149 gig/helpers.py:152
+#: gig/helpers.py:169 gig/helpers.py:172 gig/helpers.py:175 gig/helpers.py:178
+#: gig/helpers.py:181 gig/helpers.py:184
 msgid "(See below.)"
 msgstr ""
 
-#: gig/helpers.py:140 templates/gig/gig_detail.html:141
+#: gig/helpers.py:172 templates/gig/gig_detail.html:141
 #: templates/gig/gig_detail_archived.html:98
 msgid "Address"
 msgstr "Indirizzo"
 
-#: gig/helpers.py:149
+#: gig/helpers.py:181
 msgid "Set List"
 msgstr "Scaletta"
 
-#: gig/helpers.py:152
+#: gig/helpers.py:184
 msgid "What To Wear"
 msgstr "Costumi?"
 
-#: gig/helpers.py:172 member/views.py:244 member/views.py:249
+#: gig/helpers.py:204 member/views.py:244 member/views.py:249
 #: member/views.py:253
 msgid ", "
 msgstr ""
 
-#: gig/models.py:153 gig/util.py:30 templates/gig/gig_detail.html:54
+#: gig/helpers.py:420
+msgid "(Deleted by the author)"
+msgstr ""
+
+#: gig/models.py:158 gig/util.py:30 templates/gig/gig_detail.html:54
 #: templates/gig/gig_detail_archived.html:43
 msgid "Unconfirmed"
 msgstr "Da confermare"
 
-#: gig/models.py:153 templates/gig/gig_detail.html:48
+#: gig/models.py:158 templates/gig/gig_detail.html:48
 #: templates/gig/gig_detail_archived.html:37
 msgid "Confirmed!"
 msgstr "Confermata!"
 
-#: gig/models.py:153 templates/agenda/agenda_plan_edit.html:124
+#: gig/models.py:158 templates/agenda/agenda_plan_edit.html:127
 #: templates/gig/gig_detail.html:50 templates/gig/gig_detail_archived.html:39
 msgid "Canceled!"
 msgstr "Annullata!"
 
-#: gig/models.py:153 gig/util.py:33
+#: gig/models.py:158 gig/util.py:33
 msgid "Asking"
 msgstr "Chiedendo"
 
@@ -391,27 +405,27 @@ msgstr "Chiedendo"
 msgid "No Plan"
 msgstr ""
 
-#: gig/util.py:22 templates/gig/plan_icon_button.html:13
+#: gig/util.py:22 templates/gig/plan_icon_button.html:19
 msgid "Definitely"
 msgstr "Sicuro"
 
-#: gig/util.py:23 templates/gig/plan_icon_button.html:15
+#: gig/util.py:23 templates/gig/plan_icon_button.html:24
 msgid "Probably"
 msgstr "Quasi sicuro"
 
-#: gig/util.py:24 templates/gig/plan_icon_button.html:17
+#: gig/util.py:24 templates/gig/plan_icon_button.html:29
 msgid "Don't Know"
 msgstr "Incerto"
 
-#: gig/util.py:25 templates/gig/plan_icon_button.html:19
+#: gig/util.py:25 templates/gig/plan_icon_button.html:34
 msgid "Probably Not"
 msgstr "Probabile no"
 
-#: gig/util.py:26 templates/gig/plan_icon_button.html:21
+#: gig/util.py:26 templates/gig/plan_icon_button.html:39
 msgid "Can't Do It"
 msgstr "Non posso"
 
-#: gig/util.py:27 templates/gig/plan_icon_button.html:24
+#: gig/util.py:27 templates/gig/plan_icon_button.html:45
 msgid "Not Interested"
 msgstr "Mi dissocio!"
 
@@ -441,7 +455,7 @@ msgstr ""
 msgid "Tell us a little about the band"
 msgstr "parlaci un po’ della banda"
 
-#: lib/caldav.py:60
+#: lib/caldav.py:61
 msgid "Gig-o-Matic calendar for"
 msgstr "Gig-o-Matic calendario per"
 
@@ -464,61 +478,61 @@ msgstr "E-mail di prova inviata"
 msgid "former member"
 msgstr "ex membro"
 
-#: member/models.py:82 member/models.py:274
+#: member/models.py:82 member/models.py:272
 #, fuzzy
 msgid "email address"
 msgstr "Indirizzo e-mail"
 
-#: member/models.py:237
+#: member/models.py:234
 msgid "member"
 msgstr "Membro"
 
-#: member/models.py:238
+#: member/models.py:235
 msgid "members"
 msgstr "Membri"
 
-#: member/models.py:248 templates/member/member_detail.html:263
+#: member/models.py:245 templates/member/member_detail.html:263
 #: templates/member/member_detail.html:265
 msgid "Hide canceled gigs"
 msgstr "Nascondi suonate annullate"
 
-#: member/models.py:250 templates/member/member_detail.html:228
+#: member/models.py:247 templates/member/member_detail.html:228
 #: templates/member/member_detail.html:230
 msgid "Share my profile"
 msgstr "Condividi il mio profilo"
 
-#: member/models.py:251 templates/member/member_detail.html:234
+#: member/models.py:248 templates/member/member_detail.html:234
 #: templates/member/member_detail.html:236
 msgid "Share my email"
 msgstr "Condividi la mia e-mail"
 
-#: member/models.py:252 templates/member/member_detail.html:251
+#: member/models.py:249 templates/member/member_detail.html:251
 #: templates/member/member_detail.html:253
 msgid "Calendar shows only confirmed gigs"
 msgstr "Sul Calendario solo suonate confermate"
 
-#: member/models.py:253 templates/member/member_detail.html:257
+#: member/models.py:250 templates/member/member_detail.html:257
 #: templates/member/member_detail.html:259
 msgid "Calendar shows only gigs I can do (or maybe can do)"
 msgstr "Sul Calendario solo suonate cui parteciperò"
 
-#: member/models.py:254
+#: member/models.py:251
 msgid "Show gig time on schedule"
 msgstr "Mostra l'ora nell'agenda"
 
-#: member/models.py:258
+#: member/models.py:256
 msgid "Schedule page layout"
 msgstr ""
 
-#: member/models.py:260
+#: member/models.py:258
 msgid "Use old schedule page layout"
 msgstr ""
 
-#: member/models.py:262
+#: member/models.py:260
 msgid "Automatically Update Timezone"
 msgstr ""
 
-#: member/models.py:288
+#: member/models.py:286
 #, fuzzy
 #| msgid "new_gig_email"
 msgid "new email"
@@ -591,13 +605,19 @@ msgid ""
 "account via the \"Forgot Password?\" link below."
 msgstr ""
 
-#: templates/admin/base_site.html:3
+#: templates/admin/base_site.html:3 templates/admin/firewall.html:3
 msgid "Django site admin"
 msgstr ""
 
 #: templates/admin/base_site.html:19
 msgid "Django administration"
 msgstr ""
+
+#: templates/admin/firewall.html:19
+#, fuzzy
+#| msgid "Gig-O-Matic Credits"
+msgid "Gig-o-Matic Admin"
+msgstr "Credits Gig-O-Matic"
 
 #: templates/agenda/agenda.html:14 templates/agenda/calendar.html:19
 #: templates/agenda/grid.html:23
@@ -612,24 +632,37 @@ msgstr "Nascondi Ubicazioni"
 msgid "Show Locations"
 msgstr "Mostra Ubicazioni"
 
-#: templates/agenda/agenda_gigs.html:36 templates/band/public_gigs.html:25
+#: templates/agenda/agenda_gigs.html:23
+msgid "Show Canceled or Declined"
+msgstr "Mostra Annullati o Rifiutati"
+
+#: templates/agenda/agenda_gigs.html:23
+msgid "Hide Canceled or Declined"
+msgstr "Nascondi Annullati o Rifiutati"
+
+#: templates/agenda/agenda_gigs.html:43 templates/band/public_gigs.html:25
 msgid "No Gigs!"
 msgstr "Niente in programma!"
 
-#: templates/agenda/agenda_plan_edit.html:30
-#: templates/band/band_member_attendance.html:58
+#: templates/agenda/agenda_plan_edit.html:31
+#: templates/band/band_member_attendance.html:65
 msgid "dateformatstring"
 msgstr "d/m D"
 
-#: templates/agenda/agenda_plan_edit.html:37
-#: templates/agenda/agenda_plan_edit.html:46
+#: templates/agenda/agenda_plan_edit.html:38
+#: templates/agenda/agenda_plan_edit.html:47
 msgid "full day"
 msgstr "giornata intera"
 
-#: templates/agenda/agenda_plan_edit.html:81
-#: templates/gig/gig_plan_edit.html:31
+#: templates/agenda/agenda_plan_edit.html:84
+#: templates/gig/gig_plan_edit.html:30
 msgid "section"
 msgstr "sezione"
+
+#: templates/agenda/agenda_plan_edit.html:123
+#: templates/gig/gig_plan_edit.html:62
+msgid "Comment on your status"
+msgstr ""
 
 #: templates/agenda/calendar.html:11 templates/agenda/calendar.html:16
 #: templates/base/navbar.html:18 templates/member/member_detail.html:240
@@ -665,6 +698,8 @@ msgid "View attendance history"
 msgstr ""
 
 #: templates/band/band_all_members.html:7
+#: templates/band/band_member_attendance.html:57
+#: templates/gig/gig_attendance.html:4 templates/gig/gig_attendance.html:91
 msgid "Attendance"
 msgstr ""
 
@@ -678,12 +713,16 @@ msgid "others"
 msgstr "altro"
 
 #: templates/band/band_all_members.html:77
-#: templates/band/band_all_members.html:100
+#: templates/band/band_all_members.html:101
 msgid "admin"
 msgstr "admin"
 
-#: templates/band/band_all_members.html:85
-#: templates/band/band_all_members.html:105
+#: templates/band/band_all_members.html:83
+msgid "Are you sure you want to remove this member from the band?"
+msgstr "Vuoi davvero rimuovere questo membro dalla banda?"
+
+#: templates/band/band_all_members.html:86
+#: templates/band/band_all_members.html:106
 msgid "remove from band"
 msgstr "elimina dalla banda"
 
@@ -808,8 +847,8 @@ msgstr ""
 "cliccare sull’immagine con il pulsante destro e selezionare \"Copia URL "
 "immagine\", poi incollarla qui sopra"
 
-#: templates/band/band_form.html:171 templates/band/band_section_setup.html:49
-#: templates/gig/gig_form.html:283 templates/gig/gig_form.html:285
+#: templates/band/band_form.html:176 templates/band/band_section_setup.html:49
+#: templates/gig/gig_form.html:285 templates/gig/gig_form.html:287
 #: templates/help/band_request.html:30 templates/member/band_invite.html:36
 #: templates/member/member_assocs.html:19 templates/member/member_form.html:78
 #: templates/member/memberpreferences_form.html:20
@@ -819,8 +858,8 @@ msgstr ""
 msgid "Cancel"
 msgstr "Annulla"
 
-#: templates/band/band_form.html:172 templates/band/band_section_setup.html:50
-#: templates/gig/gig_form.html:287 templates/member/member_form.html:79
+#: templates/band/band_form.html:177 templates/band/band_section_setup.html:50
+#: templates/gig/gig_form.html:289 templates/member/member_form.html:79
 #: templates/member/memberpreferences_form.html:21
 msgid "Save"
 msgstr "Salva"
@@ -866,24 +905,43 @@ msgstr "Torna alla pagina della band"
 msgid "Year selector"
 msgstr "Seleziona l'anno"
 
-#: templates/band/band_member_attendance.html:49
+#: templates/band/band_member_attendance.html:46
+#, python-format
+msgid "Attended %(attended)s of the %(taken)s gigs where attendance was taken."
+msgstr ""
+
+#: templates/band/band_member_attendance.html:55
 #: templates/gig/gig_detail.html:40 templates/gig/gig_detail_archived.html:29
 msgid "Gig"
 msgstr "Suonata"
 
-#: templates/band/band_member_attendance.html:51
+#: templates/band/band_member_attendance.html:58
 msgid "Notes"
 msgstr ""
 
-#: templates/band/band_member_attendance.html:77
+#: templates/band/band_member_attendance.html:84
 msgid "No response"
 msgstr "Nessuna risposta"
 
-#: templates/band/band_member_attendance.html:92
+#: templates/band/band_member_attendance.html:91
+msgid "Attendance was not taken for this gig"
+msgstr ""
+
+#: templates/band/band_member_attendance.html:95
+#: templates/gig/attendance_icon.html:19
+msgid "Was not at the gig"
+msgstr ""
+
+#: templates/band/band_member_attendance.html:96
+#: templates/gig/attendance_icon.html:20
+msgid "Absent"
+msgstr ""
+
+#: templates/band/band_member_attendance.html:112
 msgid "No gigs found for"
 msgstr ""
 
-#: templates/band/band_member_attendance.html:94
+#: templates/band/band_member_attendance.html:114
 msgid "No gigs found for this band."
 msgstr ""
 
@@ -1017,19 +1075,79 @@ msgid ""
 "    "
 msgstr ""
 
-#: templates/gig/gig_comments.html:16
+#: templates/gig/attendance_icon.html:9
+msgid "Was at the gig"
+msgstr ""
+
+#: templates/gig/attendance_icon.html:10
+msgid "Attended"
+msgstr ""
+
+#: templates/gig/attendance_icon.html:15
+msgid "Said yes, but was not marked present"
+msgstr ""
+
+#: templates/gig/attendance_icon.html:16
+msgid "No show"
+msgstr ""
+
+#: templates/gig/gig_attendance.html:88
+#, fuzzy
+#| msgid "Back to Band"
+msgid "Back to gig"
+msgstr "Torna alla pagina della band"
+
+#: templates/gig/gig_attendance.html:94
+msgid "Search by name…"
+msgstr ""
+
+#: templates/gig/gig_attendance.html:99
+#, fuzzy
+#| msgid "Not a member?"
+msgid "Show all members"
+msgstr "Non sei membro?"
+
+#: templates/gig/gig_attendance.html:102
+msgid "present"
+msgstr ""
+
+#: templates/gig/gig_attendance.html:103
+msgid "shown"
+msgstr ""
+
+#: templates/gig/gig_attendance.html:127
+msgid "No members to show."
+msgstr ""
+
+#: templates/gig/gig_comments.html:10
+msgid "You said"
+msgstr "hai detto"
+
+#: templates/gig/gig_comments.html:19
 msgid "Somebody"
 msgstr "Qualcuno"
 
-#: templates/gig/gig_comments.html:18
+#: templates/gig/gig_comments.html:21
 msgid "said"
 msgstr "ha detto"
 
-#: templates/gig/gig_comments.html:31
+#: templates/gig/gig_comments.html:27
+msgid "Are you sure you want to delete this comment?"
+msgstr "Sei sicuro di voler eliminare questo commento?"
+
+#: templates/gig/gig_comments.html:30
+msgid "delete"
+msgstr "Cancella"
+
+#: templates/gig/gig_comments.html:45
 msgid "say your piece!"
 msgstr "Di’ la tua!"
 
-#: templates/gig/gig_comments.html:35
+#: templates/gig/gig_comments.html:46
+msgid "Add a comment to the gig"
+msgstr ""
+
+#: templates/gig/gig_comments.html:50
 msgid "Say it!"
 msgstr "Pubblica"
 
@@ -1078,8 +1196,8 @@ msgstr "I membri saltuari non sono stati invitati."
 msgid "Gig is hidden from calendar."
 msgstr "La suonata non apparirà sui calendari"
 
-#: templates/gig/gig_detail.html:205 templates/gig/gig_detail.html:245
-#: templates/gig/gig_detail.html:248
+#: templates/gig/gig_detail.html:205 templates/gig/gig_detail.html:246
+#: templates/gig/gig_detail.html:249
 msgid "Print"
 msgstr "Stampa"
 
@@ -1087,53 +1205,81 @@ msgstr "Stampa"
 msgid "Member Plans"
 msgstr "Presenze"
 
-#: templates/gig/gig_detail.html:228
+#: templates/gig/gig_detail.html:229
 msgid "Showing All"
 msgstr "Mostra tutto"
 
-#: templates/gig/gig_detail.html:229
+#: templates/gig/gig_detail.html:230
 msgid "Showing All + Occasional"
 msgstr "Mostra tutto + occasionali"
 
-#: templates/gig/gig_detail.html:230
+#: templates/gig/gig_detail.html:231
 msgid "Showing Committed"
 msgstr "Mostra chi viene"
 
-#: templates/gig/gig_detail.html:236
+#: templates/gig/gig_detail.html:237
 msgid "Remind"
 msgstr "Invia sollecito"
 
-#: templates/gig/gig_detail.html:240
+#: templates/gig/gig_detail.html:241
 msgid "Reminder Sent"
 msgstr "Sollecito già inviato"
 
-#: templates/gig/gig_detail.html:260
+#: templates/gig/gig_detail.html:261
+msgid "Edit Attendance"
+msgstr ""
+
+#: templates/gig/gig_detail.html:261
+msgid "Take Attendance"
+msgstr ""
+
+#: templates/gig/gig_detail.html:269
 msgid "Unlock Plans"
 msgstr "Sblocca piani"
 
-#: templates/gig/gig_detail.html:265
+#: templates/gig/gig_detail.html:274
 msgid "Lock Plans"
 msgstr "Blocca piani"
 
-#: templates/gig/gig_detail.html:293
+#: templates/gig/gig_detail.html:289
+#, python-format
+msgid "%(present)s present"
+msgstr ""
+
+#: templates/gig/gig_detail.html:292
+#, python-format
+msgid "attendance taken by %(who)s on %(when)s"
+msgstr ""
+
+#: templates/gig/gig_detail.html:294
+#, python-format
+msgid "attendance taken on %(when)s"
+msgstr ""
+
+#: templates/gig/gig_detail.html:297
+msgid "Attendance was not taken for this gig."
+msgstr ""
+
+#: templates/gig/gig_detail.html:321
 msgid "Gig plans are locked"
 msgstr "I programmi dei concerti sono bloccati"
 
-#: templates/gig/gig_detail.html:296
+#: templates/gig/gig_detail.html:324
 msgid "superuser_lock_msg"
-msgstr "I membri della band non possono apportare modifiche ai propri piani. In qualità di "
-"amministratore della band, puoi comunque aggiornare i piani per loro conto. Per consentire "
-"ai membri di aggiornare nuovamente i propri piani, utilizza il pulsante \"Sblocca piani\" qui "
-"sopra."
+msgstr ""
+"I membri della band non possono apportare modifiche ai propri piani. In "
+"qualità di amministratore della band, puoi comunque aggiornare i piani per "
+"loro conto. Per consentire ai membri di aggiornare nuovamente i propri "
+"piani, utilizza il pulsante \"Sblocca piani\" qui sopra."
 
-#: templates/gig/gig_detail.html:300
+#: templates/gig/gig_detail.html:330
 msgid "member_lock_msg"
 msgstr ""
-"Gli organizzatori hanno bloccato i programmi delle esibizioni per gestire la partecipazione "
-"delle band. Se devi apportare modifiche, contatta la tua band per comunicare il cambiamento di "
-"programma."
+"Gli organizzatori hanno bloccato i programmi delle esibizioni per gestire la "
+"partecipazione delle band. Se devi apportare modifiche, contatta la tua band "
+"per comunicare il cambiamento di programma."
 
-#: templates/gig/gig_detail.html:329 templates/gig/gig_detail_archived.html:206
+#: templates/gig/gig_detail.html:358 templates/gig/gig_detail_archived.html:206
 msgid "Comments"
 msgstr "Commenti"
 
@@ -1149,21 +1295,21 @@ msgstr "Modifica suonata"
 msgid "New Gig for "
 msgstr "Nuova suonata della"
 
-#: templates/gig/gig_form.html:277
+#: templates/gig/gig_form.html:279
 msgid "Move to Trash"
 msgstr ""
 
-#: templates/gig/gig_form.html:278
+#: templates/gig/gig_form.html:280
 msgid "Archive"
 msgstr "Archivia"
 
-#: templates/gig/gig_form.html:502
+#: templates/gig/gig_form.html:504
 #, fuzzy
 #| msgid "Are you sure you want to archive this gig?"
 msgid "Are you sure you want to trash this gig?"
 msgstr "Vuoi davvero archiviare questa suonata?"
 
-#: templates/gig/gig_form.html:513
+#: templates/gig/gig_form.html:515
 msgid "Are you sure you want to archive this gig?"
 msgstr "Vuoi davvero archiviare questa suonata?"
 
@@ -1174,6 +1320,10 @@ msgstr "Presenze"
 #: templates/gig/gig_print_setlist.html:9
 msgid "Setlist For Gig:"
 msgstr "Scaletta"
+
+#: templates/gig/plan_icon_button.html:3
+msgid "Your plan status"
+msgstr ""
 
 #: templates/gig/watching.html:5
 msgid "Unwatch"
@@ -1660,39 +1810,39 @@ msgstr ""
 msgid "pending"
 msgstr "in attesa"
 
-#: templates/member/member_assocs.html:57
+#: templates/member/member_assocs.html:58
 msgid "email notifications"
 msgstr ""
 
-#: templates/member/member_assocs.html:74
+#: templates/member/member_assocs.html:76
 msgid "I play in other sections too"
 msgstr "anche altre sezioni"
 
-#: templates/member/member_assocs.html:86
+#: templates/member/member_assocs.html:89
 msgid "hide this band's gigs"
 msgstr ""
 
-#: templates/member/member_assocs.html:102
+#: templates/member/member_assocs.html:106
 msgid "occasional member"
 msgstr "membro occasionale"
 
-#: templates/member/member_assocs.html:108
+#: templates/member/member_assocs.html:112
 msgid "color coding"
 msgstr ""
 
-#: templates/member/member_assocs.html:138
+#: templates/member/member_assocs.html:142
 msgid "Leave Band"
 msgstr "Lascia la banda"
 
-#: templates/member/member_assocs.html:147
+#: templates/member/member_assocs.html:151
 msgid "alumni"
 msgstr ""
 
-#: templates/member/member_assocs.html:160
+#: templates/member/member_assocs.html:164
 msgid "Rejoin"
 msgstr "Riunirsi"
 
-#: templates/member/member_assocs.html:169
+#: templates/member/member_assocs.html:173
 msgid "You need to add a band!"
 msgstr "Devi aggiungere una banda!"
 

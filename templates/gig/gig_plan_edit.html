@@ -1,8 +1,7 @@
 {% load i18n %}
 
 {% with assoc=plan.assoc plan_member=plan.assoc.member band=plan.assoc.band %}
-
-<div class="row {% if plan.attending %}planattending{% else %}plannotattending{% endif %} {% if assoc.is_occasional and not plan.attending %}planoccasional{% endif %}">
+<div class="row {% if plan.attending %}planattending{% else %}plannotattending{% endif %} {% if assoc.is_occasional and not plan.attending and not plan_member == user %}planoccasional{% endif %}">
     <div class="col-4" style="display:flex; align-items:center;" >
         {% if plan_member.is_active %}
             <a href='/member/{{plan_member.id}}'>{{ plan_member.display_name }}</a>
@@ -44,7 +43,7 @@
                             {% for section in band.sections.all %}
                                 <a class="dropdown-item"
                                 hx-get="{% url 'plan-update-section' pk=plan.id val=section.id %}"
-                                hx-ext="update-dropdown"
+                                go-update-dropdown
                                 hx-target="#sel-{{ plan.id }} span"
                                 hx-indicator="#sel-{{ plan.id }}">
                                     {{ section.display_name }}
@@ -57,7 +56,8 @@
                         </div>
                     </div>
                 {% endif %}
-                <a href="#" class="comment-thing" id="username" data-type="text" data-pk="{{plan.id}}" data-url="/gig/plan/{{ plan.id }}/comment" data-title="">{{plan.comment|default:""}}</a>
+                <a href="#" class="comment-thing" id="username" data-type="text" data-pk="{{plan.id}}" data-url="/gig/plan/{{ plan.id }}/comment" 
+                    data-title="" aria-label='{% trans "Comment on your status" %}'>{{plan.comment|default:""}}</a>
             </div>
         {% else %}
             <div class="col-8" style="display:flex; align-items:center;" >
@@ -68,7 +68,11 @@
         {% endif %}
     {% else %}
         <div class="col-8" style="display:flex; align-items:center;" >
-            <span style="padding-right:10px">{% include "gig/plan_icon.html" with plan_value=plan.status %}</span> {{ plan.feedback_string }} {{ plan.comment|default:"" }}
+            <span style="padding-right:10px">{% include "gig/plan_icon.html" with plan_value=plan.status %}</span>
+            {% if plan.gig.attendance_taken %}
+                <span style="padding-right:10px">{% include "gig/attendance_icon.html" %}</span>
+            {% endif %}
+            {{ plan.feedback_string }} {{ plan.comment|default:"" }}
         </div>
     {% endif %}
 </div>

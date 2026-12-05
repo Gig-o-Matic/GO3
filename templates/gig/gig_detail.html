@@ -13,9 +13,9 @@
 <div class="row">
     <div class="mx-auto col-lg-8 col-md-10 col-12">
 
-        <div class="page-header">
+        <h1 class="page-header">
             {% if gig.is_archived %}{% trans "Archived" %} {% endif %}{% trans "Gig Info" %}
-        </div>
+        </h1>
 
         <div class="card">
             <div class="card-header">
@@ -178,6 +178,15 @@
                     </div>
                     <div class="row">&nbsp;</div>
                 {% endif %}
+                {% if gig.client_contact %}
+                        {% if request.user.is_superuser or the_user_is_band_admin or request.user == gig.contact %}
+                            <div class="row">
+                                <div class="col-md-2 col-sm-2 col-4">{% trans "Client Contact Details" %}</div>
+                                <div class="col-md-10 col-sm-10 col-8 trunc">{{ gig.client_contact|urlize | linebreaks }}</div>
+                            </div>
+                            <div class="row">&nbsp;</div>
+                        {% endif %}
+                {% endif %}
                 {% if not gig.invite_occasionals %}
                     <div class="row">
                         <div class="col-md-12 col-sm-12 col-12">{% trans "Occasional members were not invited." %}</div>
@@ -254,6 +263,14 @@
                                 {% include "gig/watching.html" %}
                             </span>
                             {% endif %}
+                            {% if the_user_is_band_admin %}
+                            <span id="take_attendance">
+                                <a href="{% url 'gig-attendance' gig.id %}" class="btn btn-sm btn-info" role="button">
+                                    <i class="fas fa-clipboard-check"></i>
+                                    {% if gig.attendance_taken %}{% trans "Edit Attendance" %}{% else %}{% trans "Take Attendance" %}{% endif %}
+                                </a>
+                            </span>
+                            {% endif %}
                             <span id="lock_plans">
                             {% if gig.plans_locked %}
                                 <a href="{% url 'gig-unlock-plans' gig.id %}#member-plans" class="btn btn-sm btn-info" role="button">
@@ -273,6 +290,24 @@
                 </div>
             </div>
             <div class="card-body">
+                {% if gig.is_archived %}
+                    <div class="row">
+                        <div class="col-12 small text-muted mb-3">
+                            {% if gig.attendance_taken %}
+                                <i class="fas fa-clipboard-check"></i>
+                                {% blocktrans with present=gig.attended_count %}{{ present }} present{% endblocktrans %}
+                                &middot;
+                                {% if gig.attendance_taken_by %}
+                                    {% blocktrans with who=gig.attendance_taken_by.display_name when=gig.attendance_taken_at|date:"DATETIME_FORMAT" %}attendance taken by {{ who }} on {{ when }}{% endblocktrans %}
+                                {% else %}
+                                    {% blocktrans with when=gig.attendance_taken_at|date:"DATETIME_FORMAT" %}attendance taken on {{ when }}{% endblocktrans %}
+                                {% endif %}
+                            {% else %}
+                                {% trans "Attendance was not taken for this gig." %}
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endif %}
                 {% if request.user.is_superuser or the_user_is_band_admin %}
                     <div class="row mb-4">
                         {% for p in plan_list %}
@@ -324,6 +359,7 @@
             </div> <!-- card body -->
         </div> <!-- card -->
 
+        {% if gig.band.gig_discussions_enabled %}
         <div class="card mt-4">
             <div class="card-header">
                 <div class="row titlerow"><div class="col-12">
@@ -333,6 +369,7 @@
             <div class="card-body" id="gig_commentcard" hx-get="{% url 'gig-comments' gig.id %}" hx-trigger="load">
             </div> <!-- card body -->
         </div> <!-- card -->
+        {% endif %}
     </div>
 </div> <!-- row -->
 {% endwith %}
@@ -415,7 +452,7 @@ function updatecounts() {
 }
 
 $(document).ready(function() {
-    htmx.on("htmx:afterSettle", function(evt) {
+    htmx.on("htmx:after:settle", function(evt) {
         init_plan_comments("{{csrf_token}}");
     });
 

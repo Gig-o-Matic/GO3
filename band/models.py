@@ -54,6 +54,7 @@ class Band(models.Model):
     anyone_can_create_gigs = models.BooleanField(default=True)
     send_updates_by_default = models.BooleanField(default=True)
     invite_occasionals_by_default = models.BooleanField(default=True)
+    gig_discussions_enabled = models.BooleanField(default=True)
     
     simple_planning = models.BooleanField(default=False)
     plan_feedback = models.TextField(max_length=500, blank=True, null=True)
@@ -91,6 +92,10 @@ class Band(models.Model):
 
     def is_editor(self, member):
         return member and not member.is_anonymous and (self.is_admin(member) or member.is_superuser)
+
+    @property
+    def shortname_or_name(self):
+        return self.shortname if self.shortname else self.name
 
     @property
     def all_assocs(self):
