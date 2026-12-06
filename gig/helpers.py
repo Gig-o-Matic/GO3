@@ -369,8 +369,6 @@ def create_gig_series(the_gig, number_to_copy, period):
         return dt.astimezone(zone).replace(tzinfo=None)
 
     last_date = _local(the_gig.date)
-    delta = None
-    day_of_month = None
     if period == 'day':
         delta = timedelta(days=1)
     elif period == 'week':
@@ -378,14 +376,13 @@ def create_gig_series(the_gig, number_to_copy, period):
     else:
         day_of_month = last_date.day
 
-
     set_delta = (_local(the_gig.setdate) - last_date) if the_gig.setdate else None
     end_delta = (_local(the_gig.enddate) - last_date) if the_gig.enddate else None
 
     the_dates = [the_gig.date]
 
     for _ in range(1, number_to_copy):
-        if delta:
+        if period == 'day' or period == 'week':
             last_date = last_date + delta
         else:
             yr = last_date.year
