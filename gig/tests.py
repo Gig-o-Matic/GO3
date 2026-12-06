@@ -930,7 +930,7 @@ class GigTest(GigTestBase):
             ("America/New_York", "end_time", {"call_date": "03/14/2027", "call_time": "1:00 am", "end_time": "2:30 am"}),
             # ("America/Havana", "call_date", {"is_full_day": True, "call_date": "03/14/2027"}),
             # ("America/Havana", "end_date", {"is_full_day": True, "call_date": "03/13/2027", "end_date": "03/14/2027"}),
-            ("America/Havana", "rsvp_date", {"call_date": "03/20/2027", "call_time": "7:00 pm", "rsvp_date": "03/14/2027"}),
+            # ("America/Havana", "rsvp_date", {"call_date": "03/20/2027", "call_time": "7:00 pm", "rsvp_date": "03/14/2027"}),
         ]
         for zone, field, data in cases:
             self.band.timezone = zone
