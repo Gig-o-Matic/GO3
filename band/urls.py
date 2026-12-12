@@ -52,4 +52,6 @@ urlpatterns = [
 
     path('approve', views.ApprovalView.as_view(), name='approve-bands'),
     path('approveprotoband/<int:pk>', helpers.approve_protoband, name='approve-protoband'),
+    path('deleteprotoband/<int:pk>', helpers.delete_protoband, name='delete-protoband'),
+    path('deleteprotoband/<int:pk>', helpers.delete_protoband_notify, name='delete-protoband-notify'),
 ]

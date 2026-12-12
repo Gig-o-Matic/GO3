@@ -17,7 +17,7 @@
 
 import logging
 from django.http import HttpResponse, HttpResponseForbidden, HttpResponseNotFound
-from .models import Band, Assoc, Section
+from .models import Band, Assoc, Section, ProtoBand
 from gig.helpers import update_plan_default_section
 from gig.util import GigStatusChoices
 from gig.models import Gig, Plan
@@ -347,6 +347,50 @@ def superuser_required(func):
         return func(request, *args, **kw)
     return decorated
 
+
+def _make_shortname(name):
+    parts = name.split(" ")
+    first_bits = parts[0:min(3,len(parts))]
+    first_inits = [b[0] for b in first_bits]
+    shortname = ''.join(first_inits)
+    return shortname
+
 @superuser_required
 def approve_protoband(request,pk):
-    return redirect('/band/1')
+    the_proto = ProtoBand.objects.get(pk=pk)
+    # turn the proto band into a real band
+    new_band = Band.objects.create(
+        name=the_proto.name,
+        hometown=the_proto.hometown,
+        shortname=_make_shortname(the_proto.name),
+        timezone=the_proto.timezone
+    )
+
+    # add the user as the admin
+    Assoc.objects.create(
+        member=the_proto.requester,
+        band=new_band,
+        status=AssocStatusChoices.CONFIRMED,
+        is_admin=True
+    )
+
+    # delete the protoband
+    the_proto.delete()
+
+    # email the user about it
+    # TODO: notify user
+
+    return redirect(f'approve-bands')
+
+@superuser_required
+def delete_protoband(request,pk):
+    the_proto = ProtoBand.objects.get(pk=pk)
+    the_proto.delete()
+    return redirect(f'approve-bands')
+ 
+@superuser_required
+def delete_protoband_notify(request,pk):
+    the_proto = ProtoBand.objects.get(pk=pk)
+    the_proto.delete()
+    # TODO: notify the user
+    return redirect(f'approve-bands')
