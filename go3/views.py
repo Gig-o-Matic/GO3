@@ -18,6 +18,8 @@
 from django.shortcuts import render
 from django.views.generic.base import TemplateView
 from django.template.response import TemplateResponse
+from django.contrib.auth import logout
+from django.shortcuts import redirect
 
 def error404(request, exception):
     data={'error':'404'}
@@ -38,3 +40,6 @@ class test404(TemplateView):
         context['error'] = 404
         return context
 
+def LogoutView(request):
+    logout(request)
+    return redirect('/')
