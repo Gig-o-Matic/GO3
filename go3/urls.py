@@ -42,11 +42,12 @@ from member.helpers import go2_id_calfeed
 from member.views import LanguageLoginView
 
 from .api import api
-from .views import error404, error500, test404
+from .views import error404, error500, test404, LogoutView
 
 urlpatterns = [
     path('', include('agenda.urls')),
     path('accounts/login/', LanguageLoginView.as_view(), name='login'),
+    path('accounts/logout', LogoutView, name='logout'), 
     path('accounts/', include('django.contrib.auth.urls')),
     path('i18n/', include('django.conf.urls.i18n')),
     path('band/', include('band.urls')),
