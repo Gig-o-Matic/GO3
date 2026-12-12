@@ -51,4 +51,5 @@ urlpatterns = [
     path('<uuid:pk>/rss', BandFeed(), name='band-rss'),
 
     path('approve', views.ApprovalView.as_view(), name='approve-bands'),
+    path('approveprotoband/<int:pk>', helpers.approve_protoband, name='approve-protoband'),
 ]

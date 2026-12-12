@@ -338,3 +338,15 @@ def public_gigs(request, pk):
             'gigs': the_gigs,
         }
     )
+
+
+def superuser_required(func):
+    def decorated(request, *args, **kw):
+        if not (request.user and request.user.is_superuser):
+            return HttpResponseForbidden()
+        return func(request, *args, **kw)
+    return decorated
+
+@superuser_required
+def approve_protoband(request,pk):
+    return redirect('/band/1')
