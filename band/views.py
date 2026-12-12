@@ -1,7 +1,7 @@
 import csv
 from django.http import HttpResponse, HttpResponseForbidden
 from django.views import generic
-from django.views.generic.edit import UpdateView as BaseUpdateView
+from django.views.generic.edit import UpdateView as BaseUpdateView, FormView
 from django.views.generic.base import TemplateView
 from django.urls import reverse
 from django.contrib.auth.decorators import login_required
@@ -14,7 +14,7 @@ from django.shortcuts import redirect
 from django.utils.formats import date_format, time_format
 from pytz import timezone as pytz_timezone
 from .models import Band, Assoc, Section, ProtoBand
-from .forms import BandForm
+from .forms import BandForm, BandRequestForm
 from .util import AssocStatusChoices, _get_active_bands
 from member.models import Invite
 from member.util import MemberStatusChoices
@@ -26,6 +26,9 @@ import json
 from django.utils.safestring import SafeString
 from django.utils.translation import gettext_lazy as _
 from go3.settings import URL_BASE
+from lib import email
+from lib.captcha import verify_captcha, get_captcha_site_key
+
 
 class BandMemberRequiredMixin(UserPassesTestMixin):
     """Verify that the current user is authenticated and is a member of this band (or is the superuser)."""
@@ -393,3 +396,21 @@ class ApprovalView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
         context = super().get_context_data(**kwargs)
         context['bands'] = ProtoBand.objects.all()
         return context
+
+class BandRequestView(LoginRequiredMixin, FormView):
+    template_name = 'band/band_request.html'
+    form_class = BandRequestForm
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+
+    def form_valid(self, form):
+        pb = ProtoBand.objects.create(name=form.cleaned_data['name'], 
+                                    description=form.cleaned_data['description'],
+                                    timezone=form.cleaned_data['timezone'],
+                                    hometown=form.cleaned_data['hometown'],
+                                    default_language=self.request.user.preferences.language,
+                                    requester=self.request.user,
+                                )
+
+        return render(self.request, 'help/confirm_band_request.html')

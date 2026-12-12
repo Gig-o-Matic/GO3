@@ -20,10 +20,6 @@ from django.views.generic.edit import FormView
 from django.views.generic.base import TemplateView
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
-from .forms import BandRequestForm
-from band.models import ProtoBand
-from lib import email
-from lib.captcha import verify_captcha, get_captcha_site_key
 from go3.settings import env, URL_BASE, SUPERUSER_EMAIL, HELP_EMAIL
 
 @login_required
@@ -55,20 +51,3 @@ class CalfeedView(LoginRequiredMixin, TemplateView):
 def whatis(request):
     return render(request, 'help/whatis.html', {'help_email':HELP_EMAIL})
 
-class BandRequestView(LoginRequiredMixin, FormView):
-    template_name = 'help/band_request.html'
-    form_class = BandRequestForm
-
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-
-    def form_valid(self, form):
-        pb = ProtoBand.objects.create(name=form.cleaned_data['name'], 
-                                    description=form.cleaned_data['description'],
-                                    timezone=form.cleaned_data['timezone'],
-                                    hometown=form.cleaned_data['hometown'],
-                                    default_language=self.request.user.preferences.language,
-                                    requester=self.request.user,
-                                )
-
-        return render(self.request, 'help/confirm_band_request.html')

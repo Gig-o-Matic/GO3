@@ -50,6 +50,7 @@ urlpatterns = [
     path('calfeed/<uuid:pk>', helpers.band_calfeed, name='band-calfeed'),
     path('<uuid:pk>/rss', BandFeed(), name='band-rss'),
 
+    path('band_request', views.BandRequestView.as_view(), name='new-band-request'),
     path('approve', views.ApprovalView.as_view(), name='approve-bands'),
     path('approveprotoband/<int:pk>', helpers.approve_protoband, name='approve-protoband'),
     path('deleteprotoband/<int:pk>', helpers.delete_protoband, name='delete-protoband'),

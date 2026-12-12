@@ -17,7 +17,7 @@
 
 from django import forms
 from django.utils.translation import gettext_lazy as _
-from .models import Band
+from .models import Band, ProtoBand
 
 class BandForm(forms.ModelForm):
     def __init__(self, **kwargs):
@@ -64,4 +64,17 @@ class BandForm(forms.ModelForm):
             'invite_occasionals_by_default': _('Invite Occasional Members By Default'), 
             'simple_planning': _('Use Yes/Maybe/No Responses'), 
             'plan_feedback': _('Use Additional Feedback Options'),
+        }
+
+
+class BandRequestForm(forms.ModelForm):
+
+    class Meta:
+        model = ProtoBand
+        fields = ['name', 'hometown', 'description', 'timezone',]
+
+        labels = {
+            'name': _('Band Name'),
+            'hometown': _("Hometown"),
+            'description': _("Band Description"),
         }
