@@ -11,6 +11,8 @@ from band.models import Band
 import json
 from datetime import datetime, timedelta
 from go3.settings import URL_BASE
+from django import VERSION as django_version
+from sys import version as python_version
 
 # Create your views here.
 class AllStatsView(LoginRequiredMixin, TemplateView):
@@ -36,6 +38,9 @@ class AllStatsView(LoginRequiredMixin, TemplateView):
         data = get_emails_for_all_bands(10)
         y = [f'{x[0].name} ({x[2]} today, {x[1]} all time)' for x in data]
         context['the_stats'].append(['Top Emailing Bands',y])
+
+        context['django_version'] = django_version
+        context['python_version'] = python_version
 
         return context
 
