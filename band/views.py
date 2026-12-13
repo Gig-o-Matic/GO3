@@ -414,4 +414,6 @@ class BandRequestView(LoginRequiredMixin, FormView):
                                     requester=self.request.user,
                                 )
 
+        # TODO notify the superuser
+
         return render(self.request, 'help/confirm_band_request.html')
