@@ -1,0 +1,71 @@
+{% extends 'base/go3base.html' %}
+{% load i18n %}
+{% load widget_tweaks %}
+
+{% block title %}{% trans "Bands Requested" %}{% endblock title %}
+
+{% block content %}
+<div class="row">
+    <div class="mx-auto mb-4 col-lg-8 col-md-10 col-sm-12">
+        <div class="page-header">
+            {% trans "Bands Waiting For Approval" %}
+        </div>
+
+        {% if bands %}
+            {% for b in bands %}
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row" style="padding-bottom:5px">
+                            <div class="mx-auto col-12">
+                                {{b.creation_date}}
+                            </div>
+                        </div>
+                        <div class="row style="padding-bottom:5px"">
+                            <div class="mx-auto col-12">
+                                Name: {{b.name}}
+                            </div>
+                        </div>
+                        <div class="row style="padding-bottom:5px"">
+                            <div class="mx-auto col-12">
+                                From: {{b.hometown}}
+                            </div>
+                        </div>
+                        <div class="row style="padding-bottom:5px"">
+                            <div class="mx-auto col-12">
+                                About: {{b.description}}
+                            </div>
+                        </div>
+                        <div class="row style="padding-bottom:5px"">
+                            <div class="mx-auto col-12">
+                                How you heard about the gig-o: {{b.how_heard}}
+                            </div>
+                        </div>
+                        <div class="row style="padding-bottom:5px"">
+                            <div class="mx-auto col-12">
+                                Created By: <a href="{% url 'member-detail' pk=b.requester.pk %}">{{b.requester.member_name}}</a>
+                                <br>
+                                &nbsp;&nbsp;joined {{b.requester.date_joined}}
+                                <br>
+                                &nbsp;&nbsp;other bands: {{b.requester.band_count}}
+                            </div>
+                        </div>
+                        <div class="mx-auto col-12">
+                            <div class="row mt-4">
+                                <div class="col-6 text-left">
+                                    <a class="btn btn-success btn-sm" href="{% url 'approve-protoband' pk=b.pk %}">Approve!</a>
+                                </div>
+                                <div class="col-6 text-right ml-auto text-right">
+                                    <a class="btn btn-danger btn-sm" href="{% url 'delete-protoband-notify' pk=b.pk %}">Delete with notification</a>
+                                    <a class="btn btn-danger btn-sm" href="{% url 'delete-protoband' pk=b.pk %}">Delete with prejudice</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            None!
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}

@@ -32,9 +32,6 @@ from django.utils import timezone
 @login_required
 def AgendaSelector(request):
 
-    if request.user.band_count == 0:
-        return redirect("/member")
-
     try:
         newzone = request.GET['zone']
         timezone.activate(newzone)
@@ -43,6 +40,8 @@ def AgendaSelector(request):
     except (KeyError, ValueError, ZoneInfoNotFoundError):
         pass
 
+    if request.user.band_count == 0:
+        return redirect("/member")
 
     view_selector = {
         AgendaChoices.AGENDA: AgendaView,

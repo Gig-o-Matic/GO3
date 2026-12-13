@@ -17,7 +17,7 @@
 
 import logging
 from django.http import HttpResponse, HttpResponseForbidden, HttpResponseNotFound
-from .models import Band, Assoc, Section
+from .models import Band, Assoc, Section, ProtoBand
 from gig.helpers import update_plan_default_section
 from gig.util import GigStatusChoices
 from gig.models import Gig, Plan
@@ -37,6 +37,8 @@ from django.core.exceptions import ValidationError
 from django.contrib.auth.hashers import make_password
 from django.db import transaction
 import html
+from lib import email
+
 
 
 def assoc_editor_required(func):
@@ -338,3 +340,73 @@ def public_gigs(request, pk):
             'gigs': the_gigs,
         }
     )
+
+
+def superuser_required(func):
+    def decorated(request, *args, **kw):
+        if not (request.user and request.user.is_superuser):
+            return HttpResponseForbidden()
+        return func(request, *args, **kw)
+    return decorated
+
+
+def _make_shortname(name):
+    parts = name.split(" ")
+    first_bits = parts[0:min(3,len(parts))]
+    first_inits = [b[0] for b in first_bits]
+    shortname = ''.join(first_inits)
+    return shortname
+
+@superuser_required
+def approve_protoband(request,pk):
+    the_proto = ProtoBand.objects.get(pk=pk)
+    # turn the proto band into a real band
+    new_band = Band.objects.create(
+        name=the_proto.name,
+        hometown=the_proto.hometown,
+        shortname=_make_shortname(the_proto.name),
+        timezone=the_proto.timezone
+    )
+
+    # add the user as the admin
+    Assoc.objects.create(
+        member=the_proto.requester,
+        band=new_band,
+        status=AssocStatusChoices.CONFIRMED,
+        is_admin=True
+    )
+
+    # email the user about it
+    recipient = email.EmailRecipient(email=the_proto.requester.email)
+    message = email.prepare_email(recipient, 'email/band_request_confirmed.md', 
+                                    {
+                                    'band': new_band, 
+                                    }
+                                )
+    email.send_messages_async([message])
+
+    # delete the protoband
+    the_proto.delete()
+
+    return redirect(f'approve-bands')
+
+@superuser_required
+def delete_protoband(request,pk):
+    the_proto = ProtoBand.objects.get(pk=pk)
+    the_proto.delete()
+    return redirect(f'approve-bands')
+ 
+@superuser_required
+def delete_protoband_notify(request,pk):
+    the_proto = ProtoBand.objects.get(pk=pk)
+    # notify the user
+    recipient = email.EmailRecipient(email=the_proto.requester.email)
+    message = email.prepare_email(recipient, 'email/band_request_denied.md', 
+                                    {
+                                    'proto': the_proto, 
+                                    }
+                                )
+    email.send_messages_async([message])
+    the_proto.delete()
+
+    return redirect(f'approve-bands')

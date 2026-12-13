@@ -18,7 +18,7 @@ from django.contrib import admin
 
 # Register your models here.
 
-from .models import Band, Assoc, Section
+from .models import Band, Assoc, Section, ProtoBand
 
 @admin.register(Band)
 class BandAdmin(admin.ModelAdmin):
@@ -38,4 +38,5 @@ class AssocAdmin(admin.ModelAdmin):
     readonly_fields = ('default_section','member','band',)
 
 admin.site.register(Section)
+admin.site.register(ProtoBand)
 

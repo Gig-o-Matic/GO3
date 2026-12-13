@@ -1,7 +1,7 @@
 import csv
 from django.http import HttpResponse, HttpResponseForbidden
 from django.views import generic
-from django.views.generic.edit import UpdateView as BaseUpdateView
+from django.views.generic.edit import UpdateView as BaseUpdateView, FormView
 from django.views.generic.base import TemplateView
 from django.urls import reverse
 from django.contrib.auth.decorators import login_required
@@ -13,8 +13,8 @@ from django.db.models.functions import Lower
 from django.shortcuts import redirect
 from django.utils.formats import date_format, time_format
 from pytz import timezone as pytz_timezone
-from .models import Band, Assoc, Section
-from .forms import BandForm
+from .models import Band, Assoc, Section, ProtoBand
+from .forms import BandForm, BandRequestForm
 from .util import AssocStatusChoices, _get_active_bands
 from member.models import Invite
 from member.util import MemberStatusChoices
@@ -26,6 +26,10 @@ import json
 from django.utils.safestring import SafeString
 from django.utils.translation import gettext_lazy as _
 from go3.settings import URL_BASE
+from lib import email
+from lib.captcha import verify_captcha, get_captcha_site_key
+from go3.settings import SUPERUSER_EMAIL
+
 
 class BandMemberRequiredMixin(UserPassesTestMixin):
     """Verify that the current user is authenticated and is a member of this band (or is the superuser)."""
@@ -382,3 +386,42 @@ def member_emails(request, pk):
 
     emails = ', '.join(a.member.email for a in band.confirmed_assocs)
     return render(request, 'band/member_emails.html', context={'band': band, 'emails': emails})
+
+class ApprovalView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
+    template_name = 'band/band_protos.html'
+
+    def test_func(self):
+        return self.request.user and self.request.user.is_superuser
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['bands'] = ProtoBand.objects.all()
+        return context
+
+class BandRequestView(LoginRequiredMixin, FormView):
+    template_name = 'band/band_request.html'
+    form_class = BandRequestForm
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+
+    def form_valid(self, form):
+        pb = ProtoBand.objects.create(name=form.cleaned_data['name'], 
+                                    description=form.cleaned_data['description'],
+                                    timezone=self.request.user.preferences.current_timezone,
+                                    hometown=form.cleaned_data['hometown'],
+                                    how_heard=form.cleaned_data['how_heard'],
+                                    default_language=self.request.user.preferences.language,
+                                    requester=self.request.user,
+                                )
+
+        recipient = email.EmailRecipient(email=SUPERUSER_EMAIL)
+        message = email.prepare_email(recipient, 'email/band_request.md', 
+                                      {
+                                        'user': self.request.user, 
+                                        'protoband': pb
+                                        }
+                                    )
+        email.send_messages_async([message])
+
+        return render(self.request, 'help/confirm_band_request.html')
