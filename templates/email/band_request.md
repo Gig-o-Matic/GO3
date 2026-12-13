@@ -11,5 +11,7 @@ Band Name: {{ protoband.name }}
 
 Heard about the gig-o: {{ protoband.how_heard }}
 
+Confirm or Decline [here]({{url_base}}/band/approve)
+
 Enjoy,
 Team Gig-o-Matic
