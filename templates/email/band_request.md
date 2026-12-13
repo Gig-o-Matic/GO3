@@ -2,9 +2,14 @@ Subject: Gig-o-Matic New Band Request
 
 Hi there! Someone has requested to add their band to the Gig-o-Matic.  SO EXCITING!
 
-{{ email }}
-{{ name }}
-{{ message }}
+Member: {{ user }}
+Date Joined: {{ user.date_joined }}
+Other Bands: {{ user.band_count }}
+
+Band Name: {{ protoband.name }}
+{{ protoband.description }}
+
+Heard about the gig-o: {{ protoband.how_heard }}
 
 Enjoy,
 Team Gig-o-Matic

@@ -28,6 +28,7 @@ from django.utils.translation import gettext_lazy as _
 from go3.settings import URL_BASE
 from lib import email
 from lib.captcha import verify_captcha, get_captcha_site_key
+from go3.settings import SUPERUSER_EMAIL
 
 
 class BandMemberRequiredMixin(UserPassesTestMixin):
@@ -414,6 +415,13 @@ class BandRequestView(LoginRequiredMixin, FormView):
                                     requester=self.request.user,
                                 )
 
-        # TODO notify the superuser
+        recipient = email.EmailRecipient(email=SUPERUSER_EMAIL)
+        message = email.prepare_email(recipient, 'email/band_request.md', 
+                                      {
+                                        'user': self.request.user, 
+                                        'protoband': pb
+                                        }
+                                    )
+        email.send_messages_async([message])
 
         return render(self.request, 'help/confirm_band_request.html')
