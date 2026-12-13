@@ -37,6 +37,8 @@ from django.core.exceptions import ValidationError
 from django.contrib.auth.hashers import make_password
 from django.db import transaction
 import html
+from lib import email
+
 
 
 def assoc_editor_required(func):
@@ -374,11 +376,17 @@ def approve_protoband(request,pk):
         is_admin=True
     )
 
+    # email the user about it
+    recipient = email.EmailRecipient(email=the_proto.requester.email)
+    message = email.prepare_email(recipient, 'email/band_request_confirmed.md', 
+                                    {
+                                    'band': new_band, 
+                                    }
+                                )
+    email.send_messages_async([message])
+
     # delete the protoband
     the_proto.delete()
-
-    # email the user about it
-    # TODO: notify user
 
     return redirect(f'approve-bands')
 
@@ -391,6 +399,14 @@ def delete_protoband(request,pk):
 @superuser_required
 def delete_protoband_notify(request,pk):
     the_proto = ProtoBand.objects.get(pk=pk)
+    # notify the user
+    recipient = email.EmailRecipient(email=the_proto.requester.email)
+    message = email.prepare_email(recipient, 'email/band_request_denied.md', 
+                                    {
+                                    'proto': the_proto, 
+                                    }
+                                )
+    email.send_messages_async([message])
     the_proto.delete()
-    # TODO: notify the user
+
     return redirect(f'approve-bands')
