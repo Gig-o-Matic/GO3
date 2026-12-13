@@ -71,10 +71,11 @@ class BandRequestForm(forms.ModelForm):
 
     class Meta:
         model = ProtoBand
-        fields = ['name', 'hometown', 'description', 'timezone',]
+        fields = ['name', 'hometown', 'description', 'how_heard',]
 
         labels = {
             'name': _('Band Name'),
             'hometown': _("Hometown"),
             'description': _("Band Description"),
+            'how_heard': _("How did you hear about the Gig-o-Matic?"),
         }

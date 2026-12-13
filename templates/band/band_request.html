@@ -24,6 +24,11 @@
         {% render_field form.description class="form-control" %}
     </div>
     <div class="form-group">
+        {{ form.how_heard.errors }}
+        {{ form.how_heard.label_tag }}
+        {% render_field form.how_heard class="form-control" %}
+    </div>
+    <div class="form-group">
         {{ form.timezone.errors }}
         {{ form.timezone.label_tag }}
         {% render_field form.timezone class+="form-control" %}

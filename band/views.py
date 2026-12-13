@@ -407,8 +407,9 @@ class BandRequestView(LoginRequiredMixin, FormView):
     def form_valid(self, form):
         pb = ProtoBand.objects.create(name=form.cleaned_data['name'], 
                                     description=form.cleaned_data['description'],
-                                    timezone=form.cleaned_data['timezone'],
+                                    timezone=self.request.user.timezone,
                                     hometown=form.cleaned_data['hometown'],
+                                    how_heard=form.cleaned_data['how_heard'],
                                     default_language=self.request.user.preferences.language,
                                     requester=self.request.user,
                                 )
