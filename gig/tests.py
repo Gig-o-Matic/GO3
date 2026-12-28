@@ -48,6 +48,7 @@ class GigTestBase(TestCase):
             email="super@b.c", is_superuser=True)
         self.band_admin = Member.objects.create_user(email="admin@e.f")
         self.joeuser = Member.objects.create_user(email="joeuser@h.i")
+        self.joeuser.preferences.current_timezone="US/Eastern"
         self.janeuser = Member.objects.create_user(email="janeuser@k.l")
         self.band = Band.objects.create(
             name="test band",

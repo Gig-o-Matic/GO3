@@ -7,6 +7,7 @@ Date Joined: {{ user.date_joined }}
 Other Bands: {{ user.band_count }}
 
 Band Name: {{ protoband.name }}
+Hometown: {{ protoband.hometown }}
 {{ protoband.description }}
 
 Heard about the gig-o: {{ protoband.how_heard }}
