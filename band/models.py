@@ -61,7 +61,7 @@ class Band(models.Model):
 
     @property
     def feedback_strings(self):
-        return self.plan_feedback.split('\n')
+        return str(self.plan_feedback).split('\n')
 
     status = models.IntegerField(
         choices=BandStatusChoices.choices, default=BandStatusChoices.ACTIVE)
@@ -141,7 +141,7 @@ class Band(models.Model):
         return f'{URL_BASE}/band/pub/{self.condensed_name}'
 
     def __str__(self):
-        return self.name
+        return str(self.name)
 
     class Meta:
         ordering = ['name']
@@ -259,7 +259,7 @@ class Assoc(models.Model):
 
     @property
     def colorval(self):
-        return the_colors[self.color]
+        return the_colors[int(self.color)]
 
     email_me = models.BooleanField(default=True)
     hide_from_schedule = models.BooleanField(default=False)
@@ -269,3 +269,17 @@ class Assoc(models.Model):
 
     def __str__(self):
         return "{0} in {1} ({2})".format(self.member, self.band, self.status)
+
+class ProtoBand(models.Model):
+    name = models.CharField(max_length=200)
+    hometown = models.CharField(max_length=200, null=True, blank=True)
+    description = models.TextField(null=True, blank=True)
+    how_heard = models.TextField(null=True, blank=True)
+    default_language = models.CharField(choices=LANGUAGES, max_length=200, default='en-US')
+    timezone = models.CharField(max_length=200, default='UTC', 
+                                choices=[(x, x) for x in pytz.common_timezones])
+    requester = models.ForeignKey("member.Member", verbose_name="member",null=True,
+                                  related_name="requested_bands", on_delete=models.CASCADE)
+    creation_date = models.DateField(auto_now_add=True)
+    
+

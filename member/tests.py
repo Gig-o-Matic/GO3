@@ -41,7 +41,7 @@ from lib.template_test import MISSING, TemplateTestCase, flag_missing_vars
 from .helpers import calfeed, prepare_member_calfeed, update_member_calfeed
 from .models import Invite, Member
 from .util import MemberStatusChoices
-from .views import AssocsView, OtherBandsView
+from .views import AssocsView
 
 
 class MemberTest(TestCase):
@@ -102,16 +102,16 @@ class MemberTest(TestCase):
         self.assertEqual(len(context['assocs']), 1)
         self.assertEqual(context['assocs'][0].band.name, 'test band')
 
-    def test_member_otherbandsview(self):
-        m = Member.objects.first()
-        request = RequestFactory().get('/member/{}/otherbands/'.format(m.id))
-        view = OtherBandsView()
-        view.setup(request, pk='{}'.format(m.id))
+    # def test_member_otherbandsview(self):
+    #     m = Member.objects.first()
+    #     request = RequestFactory().get('/member/{}/otherbands/'.format(m.id))
+    #     view = OtherBandsView()
+    #     view.setup(request, pk='{}'.format(m.id))
 
-        context = view.get_context_data()
-        self.assertIn('bands', context)
-        self.assertEqual(len(context['bands']), 1)
-        self.assertEqual(context['bands'][0].name, 'another band')
+    #     context = view.get_context_data()
+    #     self.assertIn('bands', context)
+    #     self.assertEqual(len(context['bands']), 1)
+    #     self.assertEqual(context['bands'][0].name, 'another band')
 
 
 class MemberEmailTest(TestCase):

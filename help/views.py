@@ -20,9 +20,6 @@ from django.views.generic.edit import FormView
 from django.views.generic.base import TemplateView
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
-from .forms import BandRequestForm
-from lib import email
-from lib.captcha import verify_captcha, get_captcha_site_key
 from go3.settings import env, URL_BASE, SUPERUSER_EMAIL, HELP_EMAIL
 
 @login_required
@@ -51,26 +48,6 @@ class CalfeedView(LoginRequiredMixin, TemplateView):
         context['url_base'] = URL_BASE
         return context
 
-
 def whatis(request):
     return render(request, 'help/whatis.html', {'help_email':HELP_EMAIL})
 
-class BandRequestView(FormView):
-    template_name = 'help/band_request.html'
-    form_class = BandRequestForm
-
-    def get_context_data(self, **kw):
-        context = super().get_context_data(**kw)
-        context['site_key'] = get_captcha_site_key()
-        context['enable_captcha'] = env("CAPTCHA_ENABLE", default=True)
-        return context
-
-    def form_valid(self, form):
-        # first check the captcha
-        if not verify_captcha(self.request):
-            return redirect('home')
-
-        recipient = email.EmailRecipient(email=SUPERUSER_EMAIL)
-        message = email.prepare_email(recipient, 'email/band_request.md', form.cleaned_data)
-        email.send_messages_async([message])
-        return render(self.request, 'help/confirm_band_request.html')

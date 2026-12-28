@@ -197,22 +197,24 @@ class AssocsView(LoginRequiredMixin, TemplateView):
         context['assocs'] = Assoc.objects.select_related('band').filter(member__id = self.kwargs['pk'])
         context['member_id'] = self.kwargs['pk']
         context['the_colors'] = the_colors
+        context['any_bands'] = len(Assoc.objects.filter(member__id=self.kwargs['pk'],status=AssocStatusChoices.CONFIRMED))
         return context
 
 
-class OtherBandsView(LoginRequiredMixin, TemplateView):
-    template_name='member/member_band_popup.html'
+# removed to enforce that people only join a band by being invited
+# class OtherBandsView(LoginRequiredMixin, TemplateView):
+#     template_name='member/member_band_popup.html'
 
-    def get(self, request, *args, **kwargs):
-        object = get_object_or_404(Member, pk=self.kwargs['pk'])
-        verify_requester_is_user(self.request, object)
-        return super().get(request, *args, **kwargs)
+#     def get(self, request, *args, **kwargs):
+#         object = get_object_or_404(Member, pk=self.kwargs['pk'])
+#         verify_requester_is_user(self.request, object)
+#         return super().get(request, *args, **kwargs)
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['bands'] = Band.objects.exclude(assocs__in=Assoc.objects.filter(member__id=self.kwargs['pk'])).order_by('name')
-        context['member_id'] = self.kwargs['pk']
-        return context
+#     def get_context_data(self, **kwargs):
+#         context = super().get_context_data(**kwargs)
+#         context['bands'] = Band.objects.exclude(assocs__in=Assoc.objects.filter(member__id=self.kwargs['pk'])).order_by('name')
+#         context['member_id'] = self.kwargs['pk']
+#         return context
 
 
 class InviteView(LoginRequiredMixin, FormView):
