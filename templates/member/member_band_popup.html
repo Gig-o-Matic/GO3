@@ -15,4 +15,6 @@
             </div> <!-- dropdown -->
         </div>
     </div> <!-- row -->
+{% else %}
+    You aren't a member of any bands. If you want to add a new band to the gig-o, you can do that <a href="{% url 'new-band-request' %}">{% blocktrans %}here!{% endblocktrans %}</a>.
 {% endif %}

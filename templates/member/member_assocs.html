@@ -169,8 +169,8 @@
         </div>
         <br>
     {% endfor %}
-{% else %}
-    {% trans "You need to add a band!" %}
 {% endif %}
-<div hx-get="{% url 'member-otherbands' pk=member_id %}" hx-trigger="load">
+{% if not any_bands %}
+    You aren't currently a member of any bands. If you want to add a new band to the gig-o, you can do that <a href="{% url 'new-band-request' %}">{% blocktrans %}here{% endblocktrans %}</a>.
+{% endif %}
 </div>

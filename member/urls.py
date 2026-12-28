@@ -31,7 +31,10 @@ urlpatterns = [
     path('member-password-reset/', views.CaptchaPasswordResetView.as_view(), name='member-password-reset'),
 
     path('<int:pk>/assocs/', views.AssocsView.as_view(), name='member-assocs'),
-    path('<int:pk>/otherbands/', views.OtherBandsView.as_view(), name='member-otherbands'),
+
+    # removed 12/28/26 - people shouldn't just be able to join any band, and we don't need to
+    # show the whole list of bands anyway.
+    # path('<int:pk>/otherbands/', views.OtherBandsView.as_view(), name='member-otherbands'),
 
     path('send-test-email/<int:pk>', helpers.send_test_email, name='member-test-email'),
 
