@@ -271,10 +271,10 @@ class Assoc(models.Model):
         return "{0} in {1} ({2})".format(self.member, self.band, self.status)
 
 class ProtoBand(models.Model):
-    name = models.CharField(max_length=200)
-    hometown = models.CharField(max_length=200, null=True, blank=True)
-    description = models.TextField(null=True, blank=True)
-    how_heard = models.TextField(null=True, blank=True)
+    name = models.CharField(max_length=200, null=False, blank=False)
+    hometown = models.CharField(max_length=200, null=False, blank=False)
+    description = models.TextField(null=False, blank=False)
+    how_heard = models.TextField(null=False, blank=False)
     default_language = models.CharField(choices=LANGUAGES, max_length=200, default='en-US')
     timezone = models.CharField(max_length=200, default='UTC', 
                                 choices=[(x, x) for x in pytz.common_timezones])
