@@ -639,8 +639,7 @@ class InviteTest(TemplateTestCase):
         self.client.force_login(self.janeuser)
         response = self.client.get(
             reverse('member-invite-accept', args=[invite.id]))
-        self.assertRedirects(response, reverse(
-            'member-detail', args=[self.janeuser.id]))
+        self.assertRedirects(response, '/')
         self.assertEqual(Assoc.objects.filter(
             band=self.band, member=self.janeuser).count(), 1)
         self.assertEqual(Invite.objects.count(), 0)
@@ -650,8 +649,7 @@ class InviteTest(TemplateTestCase):
         self.client.force_login(self.janeuser)
         response = self.client.get(
             reverse('member-invite-accept', args=[invite.id]))
-        self.assertRedirects(response, reverse(
-            'member-detail', args=[self.janeuser.id]))
+        self.assertRedirects(response, '/')
         self.assertEqual(Assoc.objects.filter(member=self.janeuser).count(), 0)
         self.assertEqual(Invite.objects.count(), 0)
 
@@ -757,8 +755,7 @@ class InviteTest(TemplateTestCase):
         self.client.force_login(self.janeuser)
         response = self.client.get(
             reverse('member-invite-accept', args=[invite.id]), {'claim': 'true'})
-        self.assertRedirects(response, reverse(
-            'member-detail', args=[self.janeuser.id]))
+        self.assertRedirects(response, '/')
         self.assertEqual(Assoc.objects.filter(
             band=self.band, member=self.janeuser).count(), 1)
         self.assertEqual(Invite.objects.count(), 0)
@@ -768,8 +765,7 @@ class InviteTest(TemplateTestCase):
         self.client.force_login(self.joeuser)
         response = self.client.get(
             reverse('member-invite-accept', args=[invite.id]), {'claim': 'true'})
-        self.assertRedirects(response, reverse(
-            'member-detail', args=[self.joeuser.id]))
+        self.assertRedirects(response, '/')
         self.assertEqual(Assoc.objects.filter(
             band=self.band, member=self.joeuser).count(), 1)
         self.assertEqual(Invite.objects.count(), 0)
@@ -872,7 +868,8 @@ class InviteTest(TemplateTestCase):
                                      'password2': self.password},
                                     follow=True)
         self.assertOK(response)
-        self.assertTemplateUsed(response, 'member/member_detail.html')
+
+        self.assertTemplateUsed(response, 'agenda/agenda_update_zone.html')
 
     def test_create_duplicate_member(self):
         invite = Invite.objects.create(

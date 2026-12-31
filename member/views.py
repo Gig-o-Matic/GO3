@@ -309,7 +309,7 @@ def accept_invite(request, pk):
                                              band=invite.band.name))
         invite.delete()
         if request.user.is_authenticated:
-            return redirect('member-detail', pk=member.id)
+            return redirect('/')
         return set_language(
                    render(request, 'member/accepted.html',
                           {'band_name': invite.band.name if invite.band else None,
